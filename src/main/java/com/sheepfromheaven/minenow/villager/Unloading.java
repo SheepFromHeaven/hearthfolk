@@ -180,6 +180,37 @@ public final class Unloading {
         });
     }
 
+    /** What it lacks that one of its chests holds: its tool when it carries none, else a supply it wants and is short of a batch of. */
+    public static Optional<BlockPos> chestWithWhatItNeeds(ServerLevel level, Villager villager) {
+        Optional<TradeTable> table = TradeTable.forVillager(villager);
+        if (table.isEmpty() || !hasEmptySlot(villager)) return Optional.empty();
+        boolean wantsTool = IdleReason.requiresTool(table.get()) && !Tools.has(villager);
+        List<TradeTable.Supply> short_ = table.get().suppliesWanted(level, villager).stream()
+                .filter(supply -> villager.getInventory().countItem(supply.item()) < Math.min(supply.max(), Math.max(1, supply.price().count())))
+                .toList();
+        if (!wantsTool && short_.isEmpty()) return Optional.empty();
+        for (BlockPos pos : Storage.chests(level, villager)) {
+            Container chest = HomeStorage.chestContainer(level, pos);
+            if (chest == null) continue;
+            for (int i = 0; i < chest.getContainerSize(); i++) {
+                ItemStack stack = chest.getItem(i);
+                if (stack.isEmpty()) continue;
+                if (wantsTool && isTool(villager, stack) || short_.stream().anyMatch(supply -> stack.is(supply.item()))) return Optional.of(pos);
+            }
+        }
+        return Optional.empty();
+    }
+
+    /** Takes its tool and supplies out of the chest at {@code pos}, settling theft bookkeeping around it. */
+    public static void fetchFrom(ServerLevel level, Villager villager, BlockPos pos) {
+        Container chest = HomeStorage.chestContainer(level, pos);
+        if (chest == null) return;
+        StorageTheft.check(level, villager, pos);
+        restock(villager, chest);
+        StorageTheft.recordContents(level, pos);
+        level.playSound(null, pos, SoundEvents.CHEST_CLOSE, SoundSource.BLOCKS, 0.5F, 1.0F);
+    }
+
     public static void deposit(ServerLevel level, Villager villager, BlockPos pos) {
         Container chest = HomeStorage.chestContainer(level, pos);
         if (chest == null) return;

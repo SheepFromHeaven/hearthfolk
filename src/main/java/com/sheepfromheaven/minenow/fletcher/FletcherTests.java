@@ -97,7 +97,7 @@ public final class FletcherTests {
         helper.runAfterDelay(200, () -> fletcher.getInventory().addItem(new ItemStack(Items.STICK, 64)));
 
         helper.runAfterDelay(900, () -> {
-            helper.assertTrue(miner.getInventory().countItem(Items.EMERALD) == 9 && miner.getInventory().countItem(Items.STICK) == 0,
+            helper.assertTrue(miner.getInventory().countItem(Items.EMERALD) == 9,
                     "A miner with a lot of sticks in its chest buys no more, has " + miner.getInventory().getItems().stream().filter(st -> !st.isEmpty()).toList());
             helper.succeed();
         });

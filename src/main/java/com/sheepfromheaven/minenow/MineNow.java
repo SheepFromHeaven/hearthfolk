@@ -316,6 +316,7 @@ public final class MineNow {
             test(helper, TestGroup.VILLAGERS, "work_experience_levels_a_villager_up", com.sheepfromheaven.minenow.villager.WorkXpTests::workExperienceLevelsAVillagerUp);
             test(helper, TestGroup.VILLAGERS, "work_experience_has_a_daily_cap", com.sheepfromheaven.minenow.villager.WorkXpTests::workExperienceHasADailyCap);
             test(helper, TestGroup.VILLAGERS, "small_actions_add_up_to_whole_experience", com.sheepfromheaven.minenow.villager.WorkXpTests::smallActionsAddUpToWholeExperience);
+            test(helper, TestGroup.VILLAGERS, "shearing_a_sheep_is_worth_as_much_as_felling_a_log", com.sheepfromheaven.minenow.villager.WorkXpTests::shearingASheepIsWorthAsMuchAsFellingALog);
             test(helper, TestGroup.VILLAGERS, "unemployed_villagers_earn_no_work_experience", com.sheepfromheaven.minenow.villager.WorkXpTests::unemployedVillagersEarnNoWorkExperience);
             test(helper, TestGroup.VILLAGERS, "without_level_through_work_progress_is_kept", com.sheepfromheaven.minenow.villager.WorkXpTests::withoutLevelThroughWorkProgressIsKept);
             test(helper, TestGroup.VILLAGER_TRADING, "starting_purse_comes_with_the_job", com.sheepfromheaven.minenow.villager.EconomyTests::startingPurseComesWithTheJob);
@@ -365,6 +366,8 @@ public final class MineNow {
             test(helper, TestGroup.BUTCHER, "a_butchers_pen_grows_with_its_level", ButcherTests::aButchersPenGrowsWithItsLevel);
             test(helper, TestGroup.BUTCHER, "a_butcher_only_counts_livestock_in_an_enclosed_pen", ButcherTests::aButcherOnlyCountsLivestockInAnEnclosedPen);
             test(helper, TestGroup.BUTCHER, "butcher_breeds_a_small_herd", ButcherTests::butcherBreedsASmallHerd);
+            test(helper, TestGroup.BUTCHER, "a_butcher_fetches_breeding_wheat_from_its_home_chest", ButcherTests::aButcherFetchesBreedingWheatFromItsHomeChest);
+            test(helper, TestGroup.BUTCHER, "a_villager_fetches_its_tool_from_its_home_chest", ButcherTests::aVillagerFetchesItsToolFromItsHomeChest);
             test(helper, TestGroup.BUTCHER, "a_butcher_keeps_a_herd_of_each_kind", ButcherTests::aButcherKeepsAHerdOfEachKind);
             test(helper, TestGroup.BUTCHER, "a_butcher_without_an_axe_or_fuel_still_breeds_its_herd", ButcherTests::aButcherWithoutAnAxeOrFuelStillBreedsItsHerd);
             test(helper, TestGroup.BUTCHER, "a_butcher_without_an_axe_culls_nothing", ButcherTests::aButcherWithoutAnAxeCullsNothing);

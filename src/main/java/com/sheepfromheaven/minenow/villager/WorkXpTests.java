@@ -48,6 +48,18 @@ public final class WorkXpTests {
         helper.succeed();
     }
 
+    public static void shearingASheepIsWorthAsMuchAsFellingALog(GameTestHelper helper) {
+        GameTestHelpers.fence(helper);
+        Villager villager = helper.spawn(EntityTypes.VILLAGER, new BlockPos(12, 1, 12));
+        villager.setVillagerData(villager.getVillagerData().withProfession(helper.getLevel().registryAccess(), net.minecraft.world.entity.npc.villager.VillagerProfession.SHEPHERD));
+        helper.assertTrue(WorkXp.SHEARED == WorkXp.FELLED, "A shear is worth a log, " + WorkXp.SHEARED + " against " + WorkXp.FELLED);
+        for (int i = 0; i < 4; i++) WorkXp.award(villager, WorkXp.SHEARED);
+        helper.assertTrue(villager.getVillagerXp() == 0, "Four shears are not yet a whole point, xp " + villager.getVillagerXp());
+        WorkXp.award(villager, WorkXp.SHEARED);
+        helper.assertTrue(villager.getVillagerXp() == 1, "The fifth makes one, xp " + villager.getVillagerXp());
+        helper.succeed();
+    }
+
     public static void withoutLevelThroughWorkProgressIsKept(GameTestHelper helper) {
         GameTestHelpers.fence(helper);
         Villager villager = helper.spawn(EntityTypes.VILLAGER, new BlockPos(12, 1, 12));
