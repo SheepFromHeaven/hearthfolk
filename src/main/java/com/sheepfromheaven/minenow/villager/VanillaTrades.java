@@ -53,7 +53,7 @@ public record VanillaTrades(Optional<ResourceKey<VillagerProfession>> profession
         villager.setData(ModVillagers.VANILLA_TRADES, new VanillaTrades(profession, villager.getOffers(), data.level(), true));
     }
 
-    /** Keeps the vanilla trades the villager shows, if it does, and gives it an empty list for Hearthfolk's offers. */
+    /** Keeps the vanilla trades the villager shows, if it does, and gives it an empty list for Tradefolk's offers. */
     static void putAway(Villager villager) {
         VanillaTrades saved = villager.getData(ModVillagers.VANILLA_TRADES);
         if (!saved.shown()) return;

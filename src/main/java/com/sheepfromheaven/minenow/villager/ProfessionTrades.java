@@ -30,7 +30,7 @@ public final class ProfessionTrades {
     }
 
     /**
-     * Readies the offers a player opening trading sees: Hearthfolk's, rebuilt; or with the profession switched off, its
+     * Readies the offers a player opening trading sees: Tradefolk's, rebuilt; or with the profession switched off, its
      * vanilla trades, rolled once ({@link VanillaTrades}). A profession without a trade file is left to vanilla.
      */
     private static void prepareOffers(ServerLevel level, Villager villager) {

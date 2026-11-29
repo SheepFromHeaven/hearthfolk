@@ -9,13 +9,13 @@ import net.minecraft.world.entity.npc.villager.Villager;
 /**
  * Vanilla's farm work, for a farmer whose profession is switched off: wheat baked into bread at the composter, ripe crops
  * harvested without a tool, and bone meal on growing crops. Each one starts and keeps going only while the farmer is not
- * Hearthfolk's, so switching the profession back on stops it and TendFields does that work again.
+ * Tradefolk's, so switching the profession back on stops it and TendFields does that work again.
  */
 final class VanillaFarmWork {
     private VanillaFarmWork() {}
 
     private static boolean applies(Villager villager) {
-        return FarmerRules.isFarmer(villager) && !FarmerRules.hearthfolkFarmer(villager);
+        return FarmerRules.isFarmer(villager) && !FarmerRules.tradefolkFarmer(villager);
     }
 
     static final class Composting extends WorkAtComposter {

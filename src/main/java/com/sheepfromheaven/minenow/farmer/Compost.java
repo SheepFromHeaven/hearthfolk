@@ -138,7 +138,7 @@ public final class Compost extends Behavior<Villager> {
     }
 
     private static boolean free(Villager farmer) {
-        return FarmerRules.hearthfolkFarmer(farmer) && !farmer.isBaby() && !farmer.isTrading() && !farmer.isSleeping() && farmer.getBrain().isActive(Activity.WORK);
+        return FarmerRules.tradefolkFarmer(farmer) && !farmer.isBaby() && !farmer.isTrading() && !farmer.isSleeping() && farmer.getBrain().isActive(Activity.WORK);
     }
 
     private static boolean ready(ServerLevel level, BlockPos composter) {

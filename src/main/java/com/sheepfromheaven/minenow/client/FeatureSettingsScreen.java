@@ -20,7 +20,7 @@ import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
 /**
- * Hearthfolk's settings, opened from the mod list. In a single player world it edits that world's values, from the main
+ * Tradefolk's settings, opened from the mod list. In a single player world it edits that world's values, from the main
  * menu the toml's defaults for new worlds; connected to a server it only shows what this game's defaults are, since the
  * world's values live on the server.
  */

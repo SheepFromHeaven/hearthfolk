@@ -41,7 +41,7 @@ public final class MineNowConfig {
     private static final Map<Profession, ModConfigSpec.BooleanValue> PROFESSIONS = new EnumMap<>(Profession.class);
 
     static {
-        BUILDER.comment("Systems of Hearthfolk that can each be switched off. Off, villagers do as in vanilla there.").push("features");
+        BUILDER.comment("Systems of Tradefolk that can each be switched off. Off, villagers do as in vanilla there.").push("features");
         for (Feature feature : Feature.values()) {
             FEATURES.put(feature, BUILDER.comment(feature.comment).define(feature.key, true));
         }
@@ -91,8 +91,8 @@ public final class MineNowConfig {
         return Profession.of(profession).map(each -> professionEnabled(each)).orElse(true);
     }
 
-    /** Whether the profession is one of Hearthfolk's own with its switch off. */
-    public static boolean switchedOffHearthfolk(Holder<VillagerProfession> profession) {
+    /** Whether the profession is one of Tradefolk's own with its switch off. */
+    public static boolean switchedOffTradefolk(Holder<VillagerProfession> profession) {
         return profession.unwrapKey().flatMap(Profession::of).filter(each -> each.losesJobWhenOff() && !professionEnabled(each)).isPresent();
     }
 
@@ -256,14 +256,14 @@ public final class MineNowConfig {
             return Arrays.stream(values()).filter(each -> each.profession.equals(profession.identifier())).findFirst();
         }
 
-        /** A profession of Hearthfolk's own has no vanilla work to fall back to, so switched off its villagers lose the job. */
-        public boolean isHearthfolk() {
+        /** A profession of Tradefolk's own has no vanilla work to fall back to, so switched off its villagers lose the job. */
+        public boolean isTradefolk() {
             return profession.getNamespace().equals(MineNow.MOD_ID);
         }
 
         /** The smelter shares vanilla's armorer job site, so switched off it becomes an armorer instead of losing its job. */
         public boolean losesJobWhenOff() {
-            return isHearthfolk() && this != SMELTER;
+            return isTradefolk() && this != SMELTER;
         }
 
         public ResourceKey<VillagerProfession> key() {

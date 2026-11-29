@@ -65,7 +65,7 @@ public final class SwitchedButcherTests {
         Villager butcher = ButcherTests.spawnButcher(helper);
         var offers = com.sheepfromheaven.minenow.villager.ProfessionTrades.currentOffers(helper.getLevel(), butcher);
         helper.assertTrue(offers.stream().anyMatch(offer -> offer.getBaseCostA().is(Items.EMERALD) || offer.getResult().is(Items.EMERALD)), "Expected a vanilla trade in emeralds, got " + offers.size() + " offers");
-        helper.assertTrue(offers.stream().noneMatch(offer -> offer.getBaseCostA().is(Items.IRON_AXE) || offer.getBaseCostA().is(Items.STONE_AXE)), "Hearthfolk's buying of an axe is gone");
+        helper.assertTrue(offers.stream().noneMatch(offer -> offer.getBaseCostA().is(Items.IRON_AXE) || offer.getBaseCostA().is(Items.STONE_AXE)), "Tradefolk's buying of an axe is gone");
         helper.succeed();
     }
 }

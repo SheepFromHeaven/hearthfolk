@@ -64,7 +64,7 @@ public final class SwitchedClericTests {
         Villager cleric = ClericTests.spawnCleric(helper, 3);
         cleric.getInventory().addItem(PotionGoods.stack(Items.POTION, Potions.HEALING));
         for (var offer : VanillaOffers.assertVanilla(helper, cleric)) {
-            helper.assertTrue(!offer.endsWith("minecraft:potion"), "Expected none of Hearthfolk's potions, got " + offer);
+            helper.assertTrue(!offer.endsWith("minecraft:potion"), "Expected none of Tradefolk's potions, got " + offer);
         }
         helper.succeed();
     }

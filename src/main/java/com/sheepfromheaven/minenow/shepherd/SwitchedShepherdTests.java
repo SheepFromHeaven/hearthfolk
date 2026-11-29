@@ -39,7 +39,7 @@ public final class SwitchedShepherdTests {
         Villager shepherd = ShepherdTests.spawnShepherd(helper);
         var offers = com.sheepfromheaven.minenow.villager.ProfessionTrades.currentOffers(helper.getLevel(), shepherd);
         helper.assertTrue(offers.stream().anyMatch(offer -> offer.getBaseCostA().is(Items.EMERALD) || offer.getResult().is(Items.EMERALD)), "Expected a vanilla trade in emeralds, got " + offers.size() + " offers");
-        helper.assertTrue(offers.stream().noneMatch(offer -> offer.getBaseCostA().is(Items.SHEARS)), "Hearthfolk's buying of shears is gone");
+        helper.assertTrue(offers.stream().noneMatch(offer -> offer.getBaseCostA().is(Items.SHEARS)), "Tradefolk's buying of shears is gone");
         helper.succeed();
     }
 }
