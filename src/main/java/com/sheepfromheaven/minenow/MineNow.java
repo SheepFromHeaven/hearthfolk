@@ -725,6 +725,8 @@ public final class MineNow {
             test(helper, TestGroup.STORAGE, "a_chest_allowed_with_an_emerald_is_claimed", com.sheepfromheaven.minenow.villager.PrivateBlockTests::aChestAllowedWithAnEmeraldIsClaimed);
             test(helper, TestGroup.STORAGE, "making_a_claimed_chest_private_frees_it_and_its_goods", com.sheepfromheaven.minenow.villager.PrivateBlockTests::makingAClaimedChestPrivateFreesItAndItsGoods);
             test(helper, TestGroup.STORAGE, "a_job_block_a_player_places_is_not_taken", com.sheepfromheaven.minenow.villager.PrivateBlockTests::aJobBlockAPlayerPlacesIsNotTaken);
+            test(helper, TestGroup.STORAGE, "a_farmer_holding_a_private_composter_as_its_job_site_lets_go_and_takes_a_free_one", com.sheepfromheaven.minenow.villager.PrivateBlockTests::aFarmerHoldingAPrivateComposterAsItsJobSiteLetsGoAndTakesAFreeOne);
+            test(helper, TestGroup.STORAGE, "a_farmer_heading_for_a_private_composter_lets_go_and_takes_a_free_one", com.sheepfromheaven.minenow.villager.PrivateBlockTests::aFarmerHeadingForAPrivateComposterLetsGoAndTakesAFreeOne);
             test(helper, TestGroup.STORAGE, "a_job_block_allowed_with_an_emerald_is_taken", com.sheepfromheaven.minenow.villager.PrivateBlockTests::aJobBlockAllowedWithAnEmeraldIsTaken);
             test(helper, TestGroup.STORAGE, "making_a_claimed_job_block_private_releases_it", com.sheepfromheaven.minenow.villager.PrivateBlockTests::makingAClaimedJobBlockPrivateReleasesIt);
             test(helper, TestGroup.STORAGE, "a_villager_keeps_its_goods_in_a_barrel_when_there_is_no_chest", HomeStorageTests::aVillagerKeepsItsGoodsInABarrelWhenThereIsNoChest);

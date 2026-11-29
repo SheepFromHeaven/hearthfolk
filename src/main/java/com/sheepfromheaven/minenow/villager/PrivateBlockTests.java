@@ -89,6 +89,37 @@ public final class PrivateBlockTests {
         });
     }
 
+    public static void aFarmerHoldingAPrivateComposterAsItsJobSiteLetsGoAndTakesAFreeOne(GameTestHelper helper) {
+        farmerStuckOnAPrivateComposter(helper, MemoryModuleType.JOB_SITE);
+    }
+
+    public static void aFarmerHeadingForAPrivateComposterLetsGoAndTakesAFreeOne(GameTestHelper helper) {
+        farmerStuckOnAPrivateComposter(helper, MemoryModuleType.POTENTIAL_JOB_SITE);
+    }
+
+    private static void farmerStuckOnAPrivateComposter(GameTestHelper helper, MemoryModuleType<net.minecraft.core.GlobalPos> memory) {
+        helper.setTime(GameTestHelpers.WORK_HOURS);
+        GameTestHelpers.fence(helper);
+        ServerPlayer player = player(helper);
+        BlockPos free = COMPOSTER.east(6);
+        place(helper, player, Items.COMPOSTER, COMPOSTER);
+        Villager farmer = helper.spawn(EntityTypes.VILLAGER, COMPOSTER.west(3));
+        farmer.setVillagerData(farmer.getVillagerData().withProfession(helper.getLevel().registryAccess(), VillagerProfession.FARMER).withLevel(2));
+        farmer.setVillagerXp(15);
+        helper.runAfterDelay(20, () -> farmer.getBrain().setMemory(memory, net.minecraft.core.GlobalPos.of(helper.getLevel().dimension(), helper.absolutePos(COMPOSTER))));
+        helper.runAfterDelay(40, () -> {
+            place(helper, player, Items.COMPOSTER, free);
+            helper.runAfterDelay(10, () -> toggle(helper, player, free));
+        });
+
+        helper.succeedWhen(() -> {
+            var site = farmer.getBrain().getMemory(MemoryModuleType.JOB_SITE).map(net.minecraft.core.GlobalPos::pos);
+            helper.assertTrue(site.filter(pos -> pos.equals(helper.absolutePos(free))).isPresent(),
+                    "A farmer pointing at a private composter lets go of it and takes the free one, job site " + site.map(pos -> helper.relativePos(pos).toShortString())
+                            + ", potential " + farmer.getBrain().getMemory(MemoryModuleType.POTENTIAL_JOB_SITE).map(pos -> helper.relativePos(pos.pos()).toShortString()));
+        });
+    }
+
     public static void aJobBlockAllowedWithAnEmeraldIsTaken(GameTestHelper helper) {
         helper.setTime(GameTestHelpers.WORK_HOURS);
         GameTestHelpers.fence(helper);
