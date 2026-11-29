@@ -2,7 +2,7 @@
 
 Every world keeps its own settings, so one world can have fighting villagers and another none.
 
-Open the mod list, pick Hearthfolk and press Config (in a world, also through the pause menu's Mods button).
+Open the mod list, pick Tradefolk and press Config (in a world, also through the pause menu's Mods button).
 
 - In single player, it edits the world you are in and applies at once.
 - From the main menu, it edits the defaults that new worlds start with.

@@ -23,10 +23,10 @@ jobs:
           MODRINTH_PROJECT_ID: ${{ vars.MODRINTH_PROJECT_ID }}
         run: |
           jq -n --rawfile body docs/modrinth/description.md --rawfile summary docs/modrinth/summary.txt \
-            '{title: "Hearthfolk", body: $body, description: ($summary | rtrimstr("\n"))}' > payload.json
+            '{title: "Tradefolk", body: $body, description: ($summary | rtrimstr("\n"))}' > payload.json
           curl --fail-with-body -sS -X PATCH "https://api.modrinth.com/v2/project/${MODRINTH_PROJECT_ID}" \
             -H "Authorization: ${MODRINTH_TOKEN}" \
-            -H "User-Agent: mine-now-ci" \
+            -H "User-Agent: tradefolk-ci" \
             -H "Content-Type: application/json" \
             --data @payload.json
 
@@ -37,6 +37,6 @@ jobs:
         run: |
           curl --fail-with-body -sS -X PATCH "https://api.modrinth.com/v2/project/${MODRINTH_PROJECT_ID}/icon?ext=png" \
             -H "Authorization: ${MODRINTH_TOKEN}" \
-            -H "User-Agent: mine-now-ci" \
+            -H "User-Agent: tradefolk-ci" \
             -H "Content-Type: image/png" \
             --data-binary @src/main/resources/icon.png

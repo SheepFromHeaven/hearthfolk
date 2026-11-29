@@ -15,10 +15,10 @@ public final class FarmerRules {
     }
 
     /**
-     * A farmer whose profession is switched on: Hearthfolk tends its field and it never tramples farmland. Switched off, a
+     * A farmer whose profession is switched on: Tradefolk tends its field and it never tramples farmland. Switched off, a
      * farmer is vanilla's and does vanilla's farm work ({@link VanillaFarmWork}).
      */
-    public static boolean hearthfolkFarmer(Villager villager) {
+    public static boolean tradefolkFarmer(Villager villager) {
         return isFarmer(villager) && MineNowConfig.professionEnabled(villager.getVillagerData().profession());
     }
 
@@ -27,7 +27,7 @@ public final class FarmerRules {
     }
 
     public static void onFarmlandTrample(BlockEvent.FarmlandTrampleEvent event) {
-        if (event.getEntity() instanceof Villager villager && hearthfolkFarmer(villager)) event.setCanceled(true);
+        if (event.getEntity() instanceof Villager villager && tradefolkFarmer(villager)) event.setCanceled(true);
     }
 
     static boolean griefingAllowed(ServerLevel level) {

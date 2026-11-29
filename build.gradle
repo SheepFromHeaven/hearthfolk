@@ -123,8 +123,8 @@ tasks.register('installToModrinth', Copy) {
     def mods = profile.map { new File(it, 'mods') }.getOrNull()
     doFirst {
         if (mods == null) throw new GradleException('Set modrinthProfile=<profile folder> in ~/.gradle/gradle.properties')
-        mods.listFiles({ File f -> f.name ==~ /(minenow|hearthfolk)-.*-dev\.jar/ } as FileFilter)?.each { it.delete() }
-        mods.listFiles({ File f -> f.name ==~ /(minenow|hearthfolk)-.*\.jar/ } as FileFilter)?.each {
+        mods.listFiles({ File f -> f.name ==~ /minenow-.*-dev\.jar/ } as FileFilter)?.each { it.delete() }
+        mods.listFiles({ File f -> f.name ==~ /minenow-.*\.jar/ } as FileFilter)?.each {
             it.renameTo(new File(it.parentFile, it.name + '.disabled'))
         }
     }

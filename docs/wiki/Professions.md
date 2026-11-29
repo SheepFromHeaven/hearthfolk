@@ -6,7 +6,7 @@ A workstation or chest you place yourself is yours, and villagers will not claim
 
 Farmers, fishermen, shepherds and butchers need the tool of their trade, and so do the cartographer (its ink and quill), forester and miner. A villager without one buys it from a crafting villager, picks it up if you throw it, or walks to you holding an emerald. The other vanilla trades need no tool, only materials.
 
-Every profession can be switched off in [Settings](Settings). Farmer through cartographer fall back to vanilla behaviour and vanilla trades. Miner, forester, golemsmith and merchant are Hearthfolk's own, so switched off they lose the job. A smelter at a blast furnace becomes an armorer instead.
+Every profession can be switched off in [Settings](Settings). Farmer through cartographer fall back to vanilla behaviour and vanilla trades. Miner, forester, golemsmith and merchant are Tradefolk's own, so switched off they lose the job. A smelter at a blast furnace becomes an armorer instead.
 
 ## Vanilla professions with real work
 
@@ -49,7 +49,7 @@ Cuts slabs, stairs, walls and bricks. From apprentice, while a redstone signal r
 ### Cartographer (cartography table)
 Draws a map of its village, once the village has a claimed bell (no village, no map), zoomed in with level: roads from apprentice, the border from journeyman, job sites and homes from expert. Its tool is an ink and quill, which it crafts itself.
 
-## Hearthfolk's own professions
+## Tradefolk's own professions
 
 ### Miner (furnace minecart)
 Use a furnace minecart on any block that is not a rail to place the job block. Mark the mine with a closed rim of any cobblestone flush in the ground, with the cart on a rim block. The enclosed cells (within 8 blocks) are the outline. The miner digs a shaft with platforms and tunnels down to a depth that grows with level (8 to 40 blocks, master only stops at bedrock). A redstone signal into the cart limits the depth to that many platforms. It lays ladders and torches, seals water and cave openings, collects ore, coal, cobblestone and gravel, knaps flint from the gravel, and sells what it digs. Needs a pickaxe. A wooden pickaxe leaves iron and copper in the walls, so it buys better ones.

@@ -48,7 +48,7 @@ final class JobLoss {
     }
 
     /**
-     * A Hearthfolk profession has no vanilla work to fall back to, so switched off its villagers lose the job at once,
+     * A Tradefolk profession has no vanilla work to fall back to, so switched off its villagers lose the job at once,
      * whatever their level, keeping experience, pockets and home chest. A villager that still claims the job block of a
      * switched-off profession (vanilla finds job sites through a tag, not through the profession's own predicate) lets it go.
      */
@@ -56,7 +56,7 @@ final class JobLoss {
         if (villager.isBaby()) return;
         var memory = villager.getBrain().getMemory(MemoryModuleType.JOB_SITE);
         if (!MineNowConfig.professionEnabled(MineNowConfig.Profession.MINER)) com.sheepfromheaven.minenow.miner.Miner.forgetMine(villager.getUUID());
-        if (MineNowConfig.switchedOffHearthfolk(villager.getVillagerData().profession())) {
+        if (MineNowConfig.switchedOffTradefolk(villager.getVillagerData().profession())) {
             if (villager.getVillagerData().profession().is(com.sheepfromheaven.minenow.merchant.Merchant.PROFESSION)) com.sheepfromheaven.minenow.merchant.Merchant.release(level, villager);
             villager.removeData(com.sheepfromheaven.minenow.golemsmith.Golemsmith.SITE);
             if (memory.isPresent()) villager.releasePoi(MemoryModuleType.JOB_SITE);

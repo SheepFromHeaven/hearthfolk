@@ -1,4 +1,4 @@
-# Hearthfolk
+# Tradefolk
 
 Your villagers have been standing around with their arms crossed since the day you found them. Give them a reason.
 
@@ -28,7 +28,7 @@ Miner, forester, smelter, golemsmith and merchant are new. Farmer, fisherman, sh
 
 ## Settings
 
-Every world keeps its own settings, so one world can have villagers who fight and another can have none. Open the mod list, pick Hearthfolk and press Config. In single player that edits the world you are in, and each change applies at once. From the main menu it edits the defaults new worlds start with.
+Every world keeps its own settings, so one world can have villagers who fight and another can have none. Open the mod list, pick Tradefolk and press Config. In single player that edits the world you are in, and each change applies at once. From the main menu it edits the defaults new worlds start with.
 
 Turning a switch off:
 
@@ -61,7 +61,7 @@ Every profession has a switch too, under Professions. Turning off a vanilla prof
 - Weaponsmith: no crafting swords, no grinding worn blades and no swords on the wall. Swords already on the wall stay its own.
 - Leatherworker: no leather goods, no bone-mealing tall flowers for dye, no dyeing armor, no tanning racks and no dressing armor stands. Racks and stands already up stay its own.
 
-Turning off a Hearthfolk profession: its villagers lose the job and keep their items, and no villager takes its job block as a job site.
+Turning off a Tradefolk profession: its villagers lose the job and keep their items, and no villager takes its job block as a job site.
 
 - Miner: no mines dug at furnace minecarts.
 - Forester: no felling or replanting trees around nurseries.

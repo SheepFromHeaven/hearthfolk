@@ -33,7 +33,7 @@ public final class SwitchedFishermanTests {
         Villager fisherman = FishermanTests.spawnFisherman(helper);
         var offers = com.sheepfromheaven.minenow.villager.ProfessionTrades.currentOffers(helper.getLevel(), fisherman);
         helper.assertTrue(offers.stream().anyMatch(offer -> offer.getBaseCostA().is(Items.EMERALD) || offer.getResult().is(Items.EMERALD)), "Expected a vanilla trade in emeralds, got " + offers.size() + " offers");
-        helper.assertTrue(offers.stream().noneMatch(offer -> offer.getBaseCostA().is(Items.FISHING_ROD)), "Hearthfolk's buying of a rod is gone");
+        helper.assertTrue(offers.stream().noneMatch(offer -> offer.getBaseCostA().is(Items.FISHING_ROD)), "Tradefolk's buying of a rod is gone");
         helper.succeed();
     }
 }

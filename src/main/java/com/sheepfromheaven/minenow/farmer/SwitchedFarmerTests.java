@@ -19,7 +19,7 @@ import net.neoforged.neoforge.event.level.BlockEvent;
 import java.util.List;
 
 /**
- * A farmer switched off farms as vanilla's, and switched on as Hearthfolk's. Vanilla's work sits inside a RunOne, which
+ * A farmer switched off farms as vanilla's, and switched on as Tradefolk's. Vanilla's work sits inside a RunOne, which
  * the brain doesn't list, so these tests show it by its effect: a crop harvested, bread baked, a crop grown, while
  * TendFields, which the brain does list, is not running.
  */
@@ -168,7 +168,7 @@ public final class SwitchedFarmerTests {
     }
 
     /**
-     * Switched on, Hearthfolk's offers replace vanilla's; switched off again, the vanilla trades come back unchanged, so a
+     * Switched on, Tradefolk's offers replace vanilla's; switched off again, the vanilla trades come back unchanged, so a
      * player can't reroll them by toggling. A level gained while off adds vanilla's trades for it, as vanilla does.
      */
     public static void aSwitchedOffFarmerKeepsItsVanillaTradesAcrossToggling(GameTestHelper helper) {
@@ -176,8 +176,8 @@ public final class SwitchedFarmerTests {
         List<String> vanilla = offers(helper, farmer);
         try {
             MineNowConfig.set(Profession.FARMER, true);
-            List<String> hearthfolk = offers(helper, farmer);
-            helper.assertTrue(!hearthfolk.equals(vanilla), "Expected Hearthfolk's offers once switched on, got " + hearthfolk);
+            List<String> tradefolk = offers(helper, farmer);
+            helper.assertTrue(!tradefolk.equals(vanilla), "Expected Tradefolk's offers once switched on, got " + tradefolk);
         } finally {
             MineNowConfig.set(Profession.FARMER, false);
         }
