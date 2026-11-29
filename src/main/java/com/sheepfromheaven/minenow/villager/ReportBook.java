@@ -70,7 +70,7 @@ public final class ReportBook {
     static ItemStack book(String title, List<Component> lines) {
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
         List<Filterable<Component>> pages = pages(lines).stream().map(Filterable::passThrough).toList();
-        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough(title), "Hearthfolk", 0, pages, true));
+        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough(title), "Tradefolk", 0, pages, true));
         return book;
     }
 
