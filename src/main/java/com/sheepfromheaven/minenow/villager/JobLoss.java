@@ -22,6 +22,7 @@ final class JobLoss {
 
     static void tick(ServerLevel level, Villager villager) {
         releaseSwitchedOffJob(level, villager);
+        forgetPrivateJobSite(level, villager);
         forgetGoneJobSite(level, villager);
         var profession = villager.getVillagerData().profession();
         if (villager.isBaby() || profession.is(VillagerProfession.NONE) || profession.is(VillagerProfession.NITWIT)
@@ -96,6 +97,21 @@ final class JobLoss {
         if (found.isEmpty() || pois.take(type -> profession.heldJobSite().test(type), (type, pos) -> pos.equals(found.get()), found.get(), 1).isEmpty()) return false;
         villager.getBrain().setMemory(MemoryModuleType.JOB_SITE, GlobalPos.of(level.dimension(), found.get()));
         return true;
+    }
+
+    /**
+     * A job block the player made private is no villager's: one that got its claim in the moment before the block's ticket
+     * was held (or in a world from before that was closed) kept walking back to it for good, since a job site is only given up
+     * when its block is gone. The ticket is held again at once, or the freed block would be claimed again before the next sweep.
+     */
+    private static void forgetPrivateJobSite(ServerLevel level, Villager villager) {
+        for (var memory : java.util.List.of(MemoryModuleType.JOB_SITE, MemoryModuleType.POTENTIAL_JOB_SITE)) {
+            var site = villager.getBrain().getMemory(memory).filter(pos -> pos.dimension() == level.dimension());
+            if (site.isEmpty() || !PrivateBlocks.isPrivate(level, site.get().pos())) continue;
+            villager.releasePoi(memory);
+            villager.getBrain().eraseMemory(memory);
+            PrivateBlocks.hold(level, site.get().pos());
+        }
     }
 
     /**

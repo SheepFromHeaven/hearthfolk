@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:function",
+  "environment": "minenow:private_1",
+  "function": "minenow:a_farmer_heading_for_a_private_composter_lets_go_and_takes_a_free_one",
+  "structure": "minenow:field_24x6x24",
+  "max_ticks": 1200
+}

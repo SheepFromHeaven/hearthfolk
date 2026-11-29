@@ -73,7 +73,9 @@ public final class PrivateBlocks extends SavedData {
         PrivateBlocks blocks = of(level);
         BlockPos pos = event.getPos().immutable();
         if (blocks.positions.add(pos.asLong())) blocks.setDirty();
-        // Vanilla adds the point of interest in a server task queued while the block was set; this one runs right after it.
+        // Vanilla adds the point of interest in a server task queued while the block was set, so for a moment a villager could still claim it: add it now, so the ticket is held at once (vanilla's add keeps it).
+        PoiTypes.forState(event.getPlacedBlock()).ifPresent(type -> level.getPoiManager().add(pos, type));
+        hold(level, pos);
         level.getServer().execute(() -> hold(level, pos));
     }
 
@@ -133,7 +135,7 @@ public final class PrivateBlocks extends SavedData {
         if (changed) blocks.setDirty();
     }
 
-    private static void hold(ServerLevel level, BlockPos pos) {
+    static void hold(ServerLevel level, BlockPos pos) {
         PoiManager pois = level.getPoiManager();
         if (pois.getType(pos).isEmpty()) return;
         if (pois.getCountInRange(type -> true, pos, 0, PoiManager.Occupancy.HAS_SPACE) > 0) pois.take(type -> true, (type, at) -> at.equals(pos), pos, 0);
