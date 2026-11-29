@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.1](https://github.com/SheepFromHeaven/tradefolk/compare/v0.9.0...v0.9.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* release the rename to Tradefolk ([#134](https://github.com/SheepFromHeaven/tradefolk/issues/134)) ([10a49c8](https://github.com/SheepFromHeaven/tradefolk/commit/10a49c83f8751187bdcf51a29a0c187eb238aed3))
+
 ## [0.9.0](https://github.com/SheepFromHeaven/hearthfolk/compare/v0.8.0...v0.9.0) (2026-11-29)
 
 
