@@ -9,7 +9,7 @@ Install it on the server and on every player's client. Speech bubbles, the villa
 
 ## The idea
 
-Vanilla already gives villagers beds, workstations, breeding and schedules. Hearthfolk adds behaviour on top of those. If a villager has a bed and a workstation, it works. If it is missing something, it tells you (see [Troubleshooting](Troubleshooting)).
+Vanilla already gives villagers beds, workstations, breeding and schedules. Tradefolk adds behaviour on top of those. If a villager has a bed and a workstation, it works. If it is missing something, it tells you (see [Troubleshooting](Troubleshooting)).
 
 Villagers also level up by working, not only by trading with you, and their trades are fixed prices you can learn instead of random cycling offers.
 
@@ -32,4 +32,4 @@ Hold the Villager Inspector (creative tab Tools and Utilities) in your main hand
 
 ## Playing with the settings
 
-Open the mod list, pick Hearthfolk and press Config. In single player this edits the world you are in. See [Settings](Settings).
+Open the mod list, pick Tradefolk and press Config. In single player this edits the world you are in. See [Settings](Settings).
