@@ -316,6 +316,7 @@ public final class MineNow {
             test(helper, TestGroup.VILLAGERS, "work_experience_levels_a_villager_up", com.sheepfromheaven.minenow.villager.WorkXpTests::workExperienceLevelsAVillagerUp);
             test(helper, TestGroup.VILLAGERS, "work_experience_has_a_daily_cap", com.sheepfromheaven.minenow.villager.WorkXpTests::workExperienceHasADailyCap);
             test(helper, TestGroup.VILLAGERS, "small_actions_add_up_to_whole_experience", com.sheepfromheaven.minenow.villager.WorkXpTests::smallActionsAddUpToWholeExperience);
+            test(helper, TestGroup.VILLAGERS, "shearing_a_sheep_is_worth_as_much_as_felling_a_log", com.sheepfromheaven.minenow.villager.WorkXpTests::shearingASheepIsWorthAsMuchAsFellingALog);
             test(helper, TestGroup.VILLAGERS, "unemployed_villagers_earn_no_work_experience", com.sheepfromheaven.minenow.villager.WorkXpTests::unemployedVillagersEarnNoWorkExperience);
             test(helper, TestGroup.VILLAGERS, "without_level_through_work_progress_is_kept", com.sheepfromheaven.minenow.villager.WorkXpTests::withoutLevelThroughWorkProgressIsKept);
             test(helper, TestGroup.VILLAGER_TRADING, "starting_purse_comes_with_the_job", com.sheepfromheaven.minenow.villager.EconomyTests::startingPurseComesWithTheJob);
