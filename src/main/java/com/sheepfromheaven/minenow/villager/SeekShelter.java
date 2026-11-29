@@ -76,9 +76,13 @@ public class SeekShelter extends Behavior<Villager> {
     /** Our work and errands: a trip one of them started is finished before the villager looks for a roof. Background behaviours (sight, walking back to the job site) don't count. */
     private static final java.util.Set<String> JOBS = java.util.Set.of("TendFields", "GoFishing", "ShearSheep", "TendHerd", "DigQuarry", "SmeltOres", "BrewPotions", "HealVillagers",
             "FellTrees", "TendGolems", "PracticeArchery", "ShowArmor", "TendFlowers", "DyeArmor", "RestoreWorn", "PaveRoads", "LeaveQuarry", "CraftAtWorkstation", "EatMeals", "Gather",
-            "BuyFromVillagers", "GoOnTour", "SeekGoods", "PickUpGifts");
+            "BuyFromVillagers", "GoOnTour", "SeekGoods", "PickUpGifts", "FetchFromChests");
 
-    private boolean busy(Villager body) {
-        return body.getBrain().getRunningBehaviors().stream().anyMatch(behavior -> JOBS.contains(behavior.getClass().getSimpleName()));
+    static boolean busy(Villager body) {
+        return busyApartFrom(body, "");
+    }
+
+    static boolean busyApartFrom(Villager body, String own) {
+        return body.getBrain().getRunningBehaviors().stream().map(behavior -> behavior.getClass().getSimpleName()).anyMatch(name -> !name.equals(own) && JOBS.contains(name));
     }
 }

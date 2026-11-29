@@ -193,6 +193,34 @@ public final class ButcherTests {
         });
     }
 
+    public static void aButcherFetchesBreedingWheatFromItsHomeChest(GameTestHelper helper) {
+        Villager butcher = spawnButcher(helper);
+        butcher.getInventory().addItem(new ItemStack(Items.STONE_AXE));
+        BlockPos chest = new BlockPos(4, 1, 18);
+        helper.setBlock(chest, Blocks.CHEST);
+        helper.getBlockEntity(chest, net.minecraft.world.level.block.entity.ChestBlockEntity.class).setItem(0, new ItemStack(Items.WHEAT, 21));
+        GameTestHelpers.giveHome(helper, butcher, new BlockPos(4, 1, 15));
+        GameTestHelpers.gatedPen(helper, 9);
+        List<Animal> cows = herd(helper, EntityTypes.COW, 2);
+
+        helper.succeedWhen(() -> {
+            var calves = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.animal.cow.Cow.class, helper.getBounds(), Animal::isBaby);
+            helper.assertTrue(!calves.isEmpty(), "With wheat only in its home chest the butcher should fetch it and breed its cows; pockets hold "
+                    + count(butcher, Items.WHEAT) + " wheat, cows " + alive(cows));
+        });
+    }
+
+    public static void aVillagerFetchesItsToolFromItsHomeChest(GameTestHelper helper) {
+        Villager butcher = spawnButcher(helper);
+        BlockPos chest = new BlockPos(4, 1, 18);
+        helper.setBlock(chest, Blocks.CHEST);
+        helper.getBlockEntity(chest, net.minecraft.world.level.block.entity.ChestBlockEntity.class).setItem(0, new ItemStack(Items.STONE_AXE));
+        GameTestHelpers.giveHome(helper, butcher, new BlockPos(4, 1, 15));
+
+        helper.succeedWhen(() -> helper.assertTrue(count(butcher, Items.STONE_AXE) == 1,
+                "A butcher with its axe only in its home chest should fetch it, pockets hold " + count(butcher, Items.STONE_AXE)));
+    }
+
     public static void aButcherKeepsAHerdOfEachKind(GameTestHelper helper) {
         Villager butcher = spawnButcher(helper);
         butcher.getInventory().addItem(new ItemStack(Items.WHEAT, 4));

@@ -366,6 +366,8 @@ public final class MineNow {
             test(helper, TestGroup.BUTCHER, "a_butchers_pen_grows_with_its_level", ButcherTests::aButchersPenGrowsWithItsLevel);
             test(helper, TestGroup.BUTCHER, "a_butcher_only_counts_livestock_in_an_enclosed_pen", ButcherTests::aButcherOnlyCountsLivestockInAnEnclosedPen);
             test(helper, TestGroup.BUTCHER, "butcher_breeds_a_small_herd", ButcherTests::butcherBreedsASmallHerd);
+            test(helper, TestGroup.BUTCHER, "a_butcher_fetches_breeding_wheat_from_its_home_chest", ButcherTests::aButcherFetchesBreedingWheatFromItsHomeChest);
+            test(helper, TestGroup.BUTCHER, "a_villager_fetches_its_tool_from_its_home_chest", ButcherTests::aVillagerFetchesItsToolFromItsHomeChest);
             test(helper, TestGroup.BUTCHER, "a_butcher_keeps_a_herd_of_each_kind", ButcherTests::aButcherKeepsAHerdOfEachKind);
             test(helper, TestGroup.BUTCHER, "a_butcher_without_an_axe_or_fuel_still_breeds_its_herd", ButcherTests::aButcherWithoutAnAxeOrFuelStillBreedsItsHerd);
             test(helper, TestGroup.BUTCHER, "a_butcher_without_an_axe_culls_nothing", ButcherTests::aButcherWithoutAnAxeCullsNothing);
